@@ -1,0 +1,142 @@
+# **************************************************************************** #
+#                                   MINIRT                                     #
+# **************************************************************************** #
+
+NAME		:= miniRT
+
+# ------------------------------- Compilatore -------------------------------- #
+
+CC			:= cc
+CFLAGS		:= -Wall -Wextra -Werror -g -gdwarf-4
+DEPFLAGS	= -MMD -MP
+
+MAKEFLAGS	+= --no-print-directory -s
+
+# --------------------------------- Colori ----------------------------------- #
+
+GREEN		:= \033[32m
+RED			:= \033[31m
+CYAN		:= \033[36m
+YELLOW		:= \033[33m
+BOLD		:= \033[1m
+RESET		:= \033[0m
+
+# --------------------------------- Libft ------------------------------------ #
+
+LIBFT_DIR	:= libft
+LIBFT_LIB	:= $(LIBFT_DIR)/libft.a
+LIBFT_INC	:= -I$(LIBFT_DIR)
+
+# -------------------------------- MiniLibX ---------------------------------- #
+
+MLX_DIR		:= mlx_linux
+MLX_LIB		:= -L$(mlx_linux) -l$(mlx_linux) -L/usr/lib -I$(mlx_linux) -lXext -lX11 -lm -lz
+MLX_INC		:= -I/usr/include -I$(mlx_linux)
+
+# ------------------------------- Sorgenti ----------------------------------- #
+
+SRCSDIR		:= srcs
+INCDIR		:= includes
+OBJDIR		:= $(SRCSDIR)/obj
+
+CORE_SRCS	:= main.c			\
+			   init_scene.c		\
+			   free_memory.c	\
+			   error.c
+
+PARSE_SRCS	:= parse/parse_scene.c		\
+			   parse/parse_element.c	\
+			   parse/parse_object.c		\
+			   parse/parse_utils.c		\
+			   parse/validate_utils.c
+
+VEC_SRCS	:= vec/vec_basic.c	\
+			   vec/vec_ops.c	\
+			   vec/vec_utils.c
+
+CAMERA_SRCS	:= camera/init_camera.c	\
+			   camera/get_ray.c
+
+INTER_SRCS	:= intersect/intersect.c		\
+			   intersect/sphere.c			\
+			   intersect/plane.c			\
+			   intersect/cylinder.c			\
+			   intersect/cylinder_caps.c
+
+LIGHT_SRCS	:= light/lighting.c	\
+			   light/shadow.c	\
+			   light/color.c
+
+RENDER_SRCS	:= render/render.c	\
+			   render/mlx_utils.c	\
+			   render/events.c
+
+SRCS		:= $(CORE_SRCS) $(PARSE_SRCS) $(VEC_SRCS) $(CAMERA_SRCS) \
+			   $(INTER_SRCS) $(LIGHT_SRCS) $(RENDER_SRCS)
+OBJS		:= $(addprefix $(OBJDIR)/, $(SRCS:.c=.o))
+DEPS		:= $(OBJS:.o=.d)
+
+INCLUDES	:= -I$(INCDIR) $(LIBFT_INC) $(MLX_INC)
+
+# ---------------------------- Barra di progresso ---------------------------- #
+
+TOTAL		:= $(words $(OBJS))
+BAR_WIDTH	:= 30
+
+# --------------------------------- Regole ----------------------------------- #
+
+all: $(NAME)
+
+$(NAME): $(LIBFT_LIB) $(MLX_LIB) $(OBJS)
+	$(CC) $(CFLAGS) $(OBJS) $(LIBFT_LIB) $(MLX_LIB) -o $@
+	printf "\n\n"
+	printf "$(CYAN)$(BOLD)"
+	printf '%s\n' "███╗   ███╗██╗███╗   ██╗██╗██████╗ ████████╗"
+	printf '%s\n' "████╗ ████║██║████╗  ██║██║██╔══██╗╚══██╔══╝"
+	printf '%s\n' "██╔████╔██║██║██╔██╗ ██║██║██████╔╝   ██║   "
+	printf '%s\n' "██║╚██╔╝██║██║██║╚██╗██║██║██╔══██╗   ██║   "
+	printf '%s\n' "██║ ╚═╝ ██║██║██║ ╚████║██║██║  ██║   ██║   "
+	printf '%s\n' "╚═╝     ╚═╝╚═╝╚═╝  ╚═══╝╚═╝╚═╝  ╚═╝   ╚═╝   "
+	printf "$(RESET)\n"
+	printf "$(GREEN)$(BOLD)  ✔ $(NAME) compiled!$(RESET)\n\n"
+
+# Libft e MiniLibX vengono compilate solo se mancano
+$(LIBFT_LIB):
+	printf "$(YELLOW)Building libft...$(RESET)\n"
+	$(MAKE) -C $(LIBFT_DIR)
+
+$(MLX_LIB):
+	printf "$(YELLOW)Building MiniLibX...$(RESET)\n"
+	$(MAKE) -C $(MLX_DIR) > /dev/null 2>&1
+
+$(OBJDIR)/%.o: $(SRCSDIR)/%.c
+	mkdir -p $(dir $@)
+	$(CC) $(CFLAGS) $(DEPFLAGS) $(INCLUDES) -c $< -o $@
+	done=$$(ls $(OBJS) 2>/dev/null | wc -l); \
+	pct=$$((done * 100 / $(TOTAL))); \
+	fill=$$((done * $(BAR_WIDTH) / $(TOTAL))); \
+	printf "\r$(CYAN)[$(NAME)]$(RESET) $(GREEN)"; \
+	i=0; while [ $$i -lt $$fill ]; do printf "█"; i=$$((i + 1)); done; \
+	printf "$(RESET)"; \
+	while [ $$i -lt $(BAR_WIDTH) ]; do printf "░"; i=$$((i + 1)); done; \
+	printf " %3d%% %-28.28s\033[K" $$pct "$(notdir $<)"
+
+clean:
+	$(MAKE) -C $(LIBFT_DIR) clean
+	$(MAKE) -C $(MLX_DIR) clean > /dev/null 2>&1
+	rm -rf $(OBJS) $(DEPS)
+	printf "$(RED)$(NAME) objects deleted!$(RESET)\n"
+
+fclean:
+	$(MAKE) -C $(LIBFT_DIR) fclean
+	$(MAKE) -C $(MLX_DIR) clean > /dev/null 2>&1
+	rm -rf $(NAME) $(OBJDIR)
+	printf "$(RED)$(NAME) and objects deleted!$(RESET)\n"
+
+re: fclean all
+
+bonus: all
+
+-include $(DEPS)
+
+.PHONY: all clean fclean re bonus
