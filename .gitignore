@@ -1,5 +1,6 @@
 *.o
 *.d
 miniRT
+libft.a
 .idea
 compile_commands.json

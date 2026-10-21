@@ -10,8 +10,7 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include <math.h>
-#include "minirt.h"
+#include "vector3d.h"
 
 double	vec_dot(t_vec3 a, t_vec3 b)
 {

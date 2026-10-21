@@ -30,7 +30,8 @@ LIBFT_INC	:= -I$(LIBFT_DIR)
 # -------------------------------- MiniLibX ---------------------------------- #
 
 MLX_DIR		:= mlx_linux
-MLX_LIB		:= -L$(MLX_DIR) -lmlx_Linux -L/usr/lib -I$(MLX_DIR) -lXext -lX11 -lm -lz
+MLX_LIB		:= $(MLX_DIR)/libmlx_Linux.a
+MLX_FLAGS	:= -lXext -lX11 -lm -lz
 MLX_INC		:= -I/usr/include -I$(MLX_DIR)
 
 # ------------------------------- Sorgenti ----------------------------------- #
@@ -44,10 +45,12 @@ CORE_SRCS	:= main.c			\
 #			   free_memory.c	\
 #			   error.c
 
-#PARSE_SRCS	:= parse/parse_scene.c		\
-#			   parse/parse_element.c	\
-#			   parse/parse_object.c		\
-#			   parse/parse_utils.c		\
+PARSE_SRCS	:= parse/parse_scene.c		\
+			   parse/parse_element.c	\
+			   parse/parse_object.c		\
+			   parse/parse_utils.c		\
+			   parse/parse_numbers.c	\
+			   parse/parse_values.c		\
 #			   parse/validate_utils.c
 
 VEC_SRCS	:= vec/vec_basic.c		\
@@ -69,10 +72,12 @@ VEC_SRCS	:= vec/vec_basic.c		\
 
 RENDER_SRCS	:= render/window.c	\
 			   render/events.c		\
-#			   render/render.c
+#			   render/render.c		\
 #			   render/mlx_utils.c	\
 
-UTILS_SRCS	:= utils/color.c	\
+UTILS_SRCS	:= utils/color.c		\
+			   utils/scene.c		\
+			   utils/read_scene.c	\
 
 SRCS		:= $(CORE_SRCS) $(PARSE_SRCS) $(VEC_SRCS) $(CAMERA_SRCS) \
 			   $(INTER_SRCS) $(LIGHT_SRCS) $(RENDER_SRCS) $(UTILS_SRCS)
@@ -91,8 +96,8 @@ BAR_WIDTH	:= 30
 all: $(NAME)
 
 $(NAME): $(LIBFT_LIB) $(MLX_LIB) $(OBJS)
-	$(CC) $(CFLAGS) $(OBJS) $(LIBFT_LIB) $(MLX_LIB) -o $@
-	printf "\n\n"
+	$(CC) $(CFLAGS) $(OBJS) $(LIBFT_LIB) $(MLX_LIB) $(MLX_FLAGS) -o $@
+	printf "\n\n\n"
 	printf "$(CYAN)$(BOLD)"
 	printf '%s\n' "███╗   ███╗██╗███╗   ██╗██╗██████╗ ████████╗"
 	printf '%s\n' "████╗ ████║██║████╗  ██║██║██╔══██╗╚══██╔══╝"
@@ -105,12 +110,13 @@ $(NAME): $(LIBFT_LIB) $(MLX_LIB) $(OBJS)
 
 # Libft e MiniLibX vengono compilate solo se mancano
 $(LIBFT_LIB):
-	printf "$(YELLOW)Building libft...$(RESET)\n"
+	printf "\n$(YELLOW)Building Libft...$(RESET)\n"
 	$(MAKE) -C $(LIBFT_DIR)
 
 $(MLX_LIB):
-	printf "$(YELLOW)Building MiniLibX...$(RESET)\n"
+	printf "\n$(YELLOW)Building MiniLibX...$(RESET)\n"
 	$(MAKE) -C $(MLX_DIR) > /dev/null 2>&1
+	printf "$(GREEN)MiniLibX archive created!$(RESET)\n\n"
 
 $(OBJDIR)/%.o: $(SRCSDIR)/%.c
 	mkdir -p $(dir $@)
@@ -122,7 +128,9 @@ $(OBJDIR)/%.o: $(SRCSDIR)/%.c
 	i=0; while [ $$i -lt $$fill ]; do printf "█"; i=$$((i + 1)); done; \
 	printf "$(RESET)"; \
 	while [ $$i -lt $(BAR_WIDTH) ]; do printf "░"; i=$$((i + 1)); done; \
-	printf " %3d%% %-28.28s\033[K" $$pct "$(notdir $<)"
+	printf " %3d%% " $$pct; \
+	if [ $$pct -lt 100 ]; then printf "%-28.28s" "$(notdir $<)"; fi; \
+	printf "\033[K"
 
 clean:
 	$(MAKE) -C $(LIBFT_DIR) clean

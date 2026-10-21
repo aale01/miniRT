@@ -13,7 +13,7 @@
 #ifndef UTILS_H
 # define UTILS_H
 
-typedef struct s_vec3	t_vec3;
+# include "structs.h"
 
 int	color_to_int(t_vec3 c);
 

@@ -10,7 +10,7 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "minirt.h"
+#include "vector3d.h"
 
 t_vec3	vec_new(double x, double y, double z)
 {

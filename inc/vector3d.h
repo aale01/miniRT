@@ -6,12 +6,15 @@
 /*   By: abecucci <abecucci@student.42roma.it>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/20 21:00:03 by abecucci          #+#    #+#             */
-/*   Updated: 2026/10/20 21:16:54 by abecucci         ###   ########.fr       */
+/*   Updated: 2026/10/21 17:12:28 by abecucci         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef VECTOR3D_H
 # define VECTOR3D_H
+
+# include "external_libraries.h"
+# include "defines.h"
 
 typedef struct s_vec3
 {

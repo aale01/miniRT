@@ -6,7 +6,7 @@
 /*   By: abecucci <abecucci@student.42roma.it>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/20 22:43:50 by abecucci          #+#    #+#             */
-/*   Updated: 2026/10/21 03:30:39 by abecucci         ###   ########.fr       */
+/*   Updated: 2026/10/21 17:42:52 by abecucci         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,11 +31,15 @@ static void	fill_test(t_app *app)
 	}
 }
 
-int	main(void)
+int	main(int argc, char **argv)
 {
 	t_app	app;
 
+	if (argc != 2)
+		return (parse_error("usage: ./miniRT scene.rt"));
 	ft_bzero(&app, sizeof(t_app));
+	if (!parse_scene(argv[1], &app.scene))
+		return (1);
 	if (!app_init(&app))
 	{
 		app_destroy(&app);

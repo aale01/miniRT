@@ -13,10 +13,9 @@
 #ifndef RENDER_H
 # define RENDER_H
 
-# define KEY_ESC 65307
+# include "structs.h"
 
-typedef struct s_app	t_app;
-typedef struct s_img	t_img;
+# define KEY_ESC 65307
 
 int		app_init(t_app *app);
 void	app_destroy(t_app *app);
