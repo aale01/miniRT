@@ -30,49 +30,52 @@ LIBFT_INC	:= -I$(LIBFT_DIR)
 # -------------------------------- MiniLibX ---------------------------------- #
 
 MLX_DIR		:= mlx_linux
-MLX_LIB		:= -L$(mlx_linux) -l$(mlx_linux) -L/usr/lib -I$(mlx_linux) -lXext -lX11 -lm -lz
-MLX_INC		:= -I/usr/include -I$(mlx_linux)
+MLX_LIB		:= -L$(MLX_DIR) -lmlx_Linux -L/usr/lib -I$(MLX_DIR) -lXext -lX11 -lm -lz
+MLX_INC		:= -I/usr/include -I$(MLX_DIR)
 
 # ------------------------------- Sorgenti ----------------------------------- #
 
-SRCSDIR		:= srcs
-INCDIR		:= includes
+SRCSDIR		:= src
+INCDIR		:= inc
 OBJDIR		:= $(SRCSDIR)/obj
 
 CORE_SRCS	:= main.c			\
-			   init_scene.c		\
-			   free_memory.c	\
-			   error.c
+#			   init_scene.c		\
+#			   free_memory.c	\
+#			   error.c
 
-PARSE_SRCS	:= parse/parse_scene.c		\
-			   parse/parse_element.c	\
-			   parse/parse_object.c		\
-			   parse/parse_utils.c		\
-			   parse/validate_utils.c
+#PARSE_SRCS	:= parse/parse_scene.c		\
+#			   parse/parse_element.c	\
+#			   parse/parse_object.c		\
+#			   parse/parse_utils.c		\
+#			   parse/validate_utils.c
 
-VEC_SRCS	:= vec/vec_basic.c	\
-			   vec/vec_ops.c	\
-			   vec/vec_utils.c
+VEC_SRCS	:= vec/vec_basic.c		\
+			   vec/vec_products.c	\
+#			   vec/vec_utils.c
 
-CAMERA_SRCS	:= camera/init_camera.c	\
-			   camera/get_ray.c
+#CAMERA_SRCS	:= camera/init_camera.c	\
+#			   camera/get_ray.c
 
-INTER_SRCS	:= intersect/intersect.c		\
-			   intersect/sphere.c			\
-			   intersect/plane.c			\
-			   intersect/cylinder.c			\
-			   intersect/cylinder_caps.c
+#INTER_SRCS	:= intersect/intersect.c		\
+#			   intersect/sphere.c			\
+#			   intersect/plane.c			\
+#			   intersect/cylinder.c			\
+#			   intersect/cylinder_caps.c
 
-LIGHT_SRCS	:= light/lighting.c	\
-			   light/shadow.c	\
-			   light/color.c
+#LIGHT_SRCS	:= light/lighting.c	\
+#			   light/shadow.c	\
+#			   light/color.c
 
-RENDER_SRCS	:= render/render.c	\
-			   render/mlx_utils.c	\
-			   render/events.c
+RENDER_SRCS	:= render/window.c	\
+			   render/events.c		\
+#			   render/render.c
+#			   render/mlx_utils.c	\
+
+UTILS_SRCS	:= utils/color.c	\
 
 SRCS		:= $(CORE_SRCS) $(PARSE_SRCS) $(VEC_SRCS) $(CAMERA_SRCS) \
-			   $(INTER_SRCS) $(LIGHT_SRCS) $(RENDER_SRCS)
+			   $(INTER_SRCS) $(LIGHT_SRCS) $(RENDER_SRCS) $(UTILS_SRCS)
 OBJS		:= $(addprefix $(OBJDIR)/, $(SRCS:.c=.o))
 DEPS		:= $(OBJS:.o=.d)
 
