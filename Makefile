@@ -75,9 +75,9 @@ RENDER_SRCS	:= render/window.c	\
 #			   render/render.c		\
 #			   render/mlx_utils.c	\
 
-UTILS_SRCS	:= utils/color.c		\
-			   utils/scene.c		\
-			   utils/read_scene.c	\
+UTILS_SRCS	:= utils/color_utils.c		\
+			   utils/scene_utils.c		\
+			   utils/read_scene_utils.c	\
 
 SRCS		:= $(CORE_SRCS) $(PARSE_SRCS) $(VEC_SRCS) $(CAMERA_SRCS) \
 			   $(INTER_SRCS) $(LIGHT_SRCS) $(RENDER_SRCS) $(UTILS_SRCS)

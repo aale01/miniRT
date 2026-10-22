@@ -6,7 +6,7 @@
 /*   By: abecucci <abecucci@student.42roma.it>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/21 16:28:13 by abecucci          #+#    #+#             */
-/*   Updated: 2026/10/21 16:28:16 by abecucci         ###   ########.fr       */
+/*   Updated: 2026/10/22 18:15:03 by abecucci         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -78,7 +78,8 @@ int	parse_vec3(char *s, t_vec3 *out)
 	parts = ft_split(s, ',');
 	if (!parts)
 		return (0);
-	ok = count_tokens(parts) == 3 && parse_double(parts[0], &out->x)
+	ok = count_tokens(parts) == 3
+		&& parse_double(parts[0], &out->x)
 		&& parse_double(parts[1], &out->y)
 		&& parse_double(parts[2], &out->z);
 	free_tokens(parts);

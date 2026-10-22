@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   read_scene.c                                       :+:      :+:    :+:   */
+/*   read_scene_utils.c                                 :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: abecucci <abecucci@student.42roma.it>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/21 16:30:01 by abecucci          #+#    #+#             */
-/*   Updated: 2026/10/21 16:30:04 by abecucci         ###   ########.fr       */
+/*   Updated: 2026/10/22 18:42:48 by abecucci         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,7 +17,7 @@ static int	has_rt_extension(char *path)
 	size_t	len;
 
 	len = ft_strlen(path);
-	return (len > 3 && !ft_strncmp(path + len - 3, ".rt", 4));
+	return (len > 3 && ft_strncmp(path + len - 3, ".rt", 4) == SUCCESS);
 }
 
 static char	*read_file(int fd)
