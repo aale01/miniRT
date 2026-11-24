@@ -6,7 +6,7 @@
 /*   By: abecucci <abecucci@student.42roma.it>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/20 21:05:30 by abecucci          #+#    #+#             */
-/*   Updated: 2026/10/21 17:12:53 by abecucci         ###   ########.fr       */
+/*   Updated: 2026/11/23 19:59:05 by abecucci         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,6 +44,10 @@ typedef struct s_camera
 	t_vec3	pos;
 	t_vec3	dir;
 	double	fov;
+	t_vec3	right;
+	t_vec3	up;
+	double	half_w;
+	double	half_h;
 }	t_camera;
 
 typedef struct s_light
@@ -80,5 +84,11 @@ typedef struct s_app
 	t_img	img;
 	t_scene	scene;
 }	t_app;
+
+typedef struct s_ray
+{
+	t_vec3	origin;
+	t_vec3	dir;
+}	t_ray;
 
 #endif //STRUCTS_H

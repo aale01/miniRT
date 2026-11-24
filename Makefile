@@ -57,12 +57,12 @@ VEC_SRCS	:= vec/vec_basic.c		\
 			   vec/vec_products.c	\
 #			   vec/vec_utils.c
 
-#CAMERA_SRCS	:= camera/init_camera.c	\
-#			   camera/get_ray.c
+CAMERA_SRCS	:= camera/init_camera.c	\
+			   camera/get_ray.c
 
-#INTER_SRCS	:= intersect/intersect.c		\
-#			   intersect/sphere.c			\
-#			   intersect/plane.c			\
+INTER_SRCS	:= intersect/intersect.c		\
+			   intersect/sphere.c			\
+			   intersect/plane.c			\
 #			   intersect/cylinder.c			\
 #			   intersect/cylinder_caps.c
 
@@ -72,7 +72,7 @@ VEC_SRCS	:= vec/vec_basic.c		\
 
 RENDER_SRCS	:= render/window.c	\
 			   render/events.c		\
-#			   render/render.c		\
+			   render/render.c		\
 #			   render/mlx_utils.c	\
 
 UTILS_SRCS	:= utils/color_utils.c		\

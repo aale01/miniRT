@@ -6,7 +6,7 @@
 /*   By: abecucci <abecucci@student.42roma.it>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/20 21:09:54 by abecucci          #+#    #+#             */
-/*   Updated: 2026/10/21 16:41:24 by abecucci         ###   ########.fr       */
+/*   Updated: 2026/11/24 16:54:12 by abecucci         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,6 +21,7 @@
 # include "render.h"
 # include "parser.h"
 # include "utils.h"
+# include "intersect.h"
 // # include "debug.h"
 
 /* ========== Strutture dati ========== */
