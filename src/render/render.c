@@ -6,7 +6,7 @@
 /*   By: abecucci <abecucci@student.42roma.it>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/24 16:50:29 by abecucci          #+#    #+#             */
-/*   Updated: 2026/11/24 16:50:32 by abecucci         ###   ########.fr       */
+/*   Updated: 2026/11/24 17:54:39 by abecucci         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,8 +19,8 @@ t_vec3	trace(t_scene *sc, t_ray ray)
 
 	obj = find_closest(sc, ray, &t);
 	if (!obj)
-		return (vec_new(0.3, 0.3, 0.3));
-	return (obj->color);
+		return (vec_new(0, 0, 0));
+	return (shade(sc, obj, ray, t));
 }
 
 void	render_scene(t_app *app)

@@ -61,12 +61,13 @@ CAMERA_SRCS	:= camera/init_camera.c	\
 			   camera/get_ray.c
 
 INTER_SRCS	:= intersect/intersect.c		\
+			   intersect/normal.c			\
 			   intersect/sphere.c			\
 			   intersect/plane.c			\
 #			   intersect/cylinder.c			\
 #			   intersect/cylinder_caps.c
 
-#LIGHT_SRCS	:= light/lighting.c	\
+LIGHT_SRCS	:= light/lighting.c	\
 #			   light/shadow.c	\
 #			   light/color.c
 
