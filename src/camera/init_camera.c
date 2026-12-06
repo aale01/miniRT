@@ -16,9 +16,9 @@ void	camera_init(t_camera *cam)
 {
 	t_vec3	world_up;
 
-	world_up = vec_new(0, 1, 0);
-	if (fabs(cam->dir.y) > 1.0 - EPSILON)
-		world_up = vec_new(0, 0, 1);
+	world_up = vec_new(0, 0, 1);
+	if (fabs(cam->dir.z) > 1.0 - EPSILON)
+		world_up = vec_new(0, 1, 0);
 	cam->right = vec_norm(vec_cross(cam->dir, world_up));
 	cam->up = vec_cross(cam->right, cam->dir);
 	cam->half_w = tan((cam->fov / 2) * M_PI / 180.0);

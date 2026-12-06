@@ -46,11 +46,13 @@ CORE_SRCS	:= main.c			\
 #			   error.c
 
 PARSE_SRCS	:= parse/parse_scene.c		\
+			   parse/read_scene_utils.c	\
 			   parse/parse_element.c	\
 			   parse/parse_object.c		\
-			   parse/parse_utils.c		\
 			   parse/parse_numbers.c	\
 			   parse/parse_values.c		\
+			   parse/parse_utils.c	\
+			   parse/scene_utils.c		\
 #			   parse/validate_utils.c
 
 VEC_SRCS	:= vec/vec_basic.c		\
@@ -71,14 +73,15 @@ LIGHT_SRCS	:= light/lighting.c	\
 #			   light/shadow.c	\
 #			   light/color.c
 
-RENDER_SRCS	:= render/window.c	\
+RENDER_SRCS	:= render/window.c		\
 			   render/events.c		\
 			   render/render.c		\
+			   render/color_utils.c	\
 #			   render/mlx_utils.c	\
 
-UTILS_SRCS	:= utils/color_utils.c		\
-			   utils/scene_utils.c		\
-			   utils/read_scene_utils.c	\
+#UTILS_SRCS	:= utils/color_utils.c		\
+#			   utils/scene_utils.c		\
+#			   utils/read_scene_utils.c	\
 
 SRCS		:= $(CORE_SRCS) $(PARSE_SRCS) $(VEC_SRCS) $(CAMERA_SRCS) \
 			   $(INTER_SRCS) $(LIGHT_SRCS) $(RENDER_SRCS) $(UTILS_SRCS)

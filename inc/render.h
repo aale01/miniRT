@@ -6,7 +6,7 @@
 /*   By: abecucci <abecucci@student.42roma.it>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/21 02:21:29 by abecucci          #+#    #+#             */
-/*   Updated: 2026/12/06 14:47:54 by abecucci         ###   ########.fr       */
+/*   Updated: 2026/12/06 15:04:33 by abecucci         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,6 +30,7 @@ void	render_scene(t_app *app);
 t_vec3	trace(t_scene *sc, t_ray ray);
 void	camera_init(t_camera *cam);
 t_ray	get_ray(t_camera *cam, int x, int y);
+int		color_to_int(t_vec3 c);
 t_vec3	shade(t_scene *sc, t_object *obj, t_ray ray, double t);
 
 #endif //RENDER_H
