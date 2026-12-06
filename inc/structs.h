@@ -108,6 +108,7 @@ typedef struct s_app
 	t_img		img;
 	t_scene		scene;
 	int			preview_step;
+	int			show_help;
 	t_drag		drag;
 	t_rotate	rotate;
 }	t_app;

@@ -24,6 +24,7 @@ int		on_expose(void *param);
 void	setup_hooks(t_app *app);
 void	render_scene(t_app *app);
 void	render_scene_preview(t_app *app);
+void	present_scene(t_app *app);
 t_vec3	trace(t_scene *sc, t_ray ray);
 void	camera_init(t_camera *cam);
 t_ray	get_ray(t_camera *cam, int x, int y);

@@ -68,5 +68,5 @@ static void	render_preview(t_app *app)
 void	render_scene_preview(t_app *app)
 {
 	render_preview(app);
-	mlx_put_image_to_window(app->mlx, app->win, app->img.ptr, 0, 0);
+	present_scene(app);
 }

@@ -81,6 +81,7 @@ RENDER_SRCS	:= render/window.c		\
 			   render/mouse_events.c	\
 			   render/render.c		\
 			   render/render_preview.c	\
+			   render/help_menu.c	\
 			   render/color_utils.c	\
 #			   render/mlx_utils.c	\
 

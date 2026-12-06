@@ -42,5 +42,5 @@ void	render_scene(t_app *app)
 		}
 		y++;
 	}
-	mlx_put_image_to_window(app->mlx, app->win, app->img.ptr, 0, 0);
+	present_scene(app);
 }
