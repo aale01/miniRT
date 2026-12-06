@@ -21,5 +21,11 @@
 # define WIDTH			800
 # define HEIGHT			600
 # define KEY_ESC		65307
+# define KEY_PREVIEW_STEP_DOWN	45
+# define KEY_PREVIEW_STEP_UP	61
+# define ROTATION_SPEED		0.01
+# define PREVIEW_STEP_DEFAULT	8
+# define PREVIEW_STEP_MIN	1
+# define PREVIEW_STEP_MAX	64
 
 #endif //DEFINES_H

@@ -6,7 +6,7 @@
 /*   By: abecucci <abecucci@student.42roma.it>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/20 21:05:30 by abecucci          #+#    #+#             */
-/*   Updated: 2026/11/23 19:59:05 by abecucci         ###   ########.fr       */
+/*   Updated: 2026/12/06 17:18:13 by abecucci         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,6 +21,12 @@ typedef enum e_type
 	PLANE,
 	CYLINDER
 }	t_type;
+
+typedef struct s_ray
+{
+	t_vec3	origin;
+	t_vec3	dir;
+}	t_ray;
 
 typedef struct s_object
 {
@@ -77,18 +83,33 @@ typedef struct s_img
 	int		endian;
 }	t_img;
 
+typedef struct s_drag
+{
+	t_object	*object;
+	int			dragging;
+	int			moved;
+	t_vec3		center;
+	t_vec3		point;
+}	t_drag;
+
+typedef struct s_rotate
+{
+	t_object	*object;
+	int			rotating;
+	int			moved;
+	int			mouse_x;
+	int			mouse_y;
+}	t_rotate;
+
 typedef struct s_app
 {
-	void	*mlx;
-	void	*win;
-	t_img	img;
-	t_scene	scene;
+	void		*mlx;
+	void		*win;
+	t_img		img;
+	t_scene		scene;
+	int			preview_step;
+	t_drag		drag;
+	t_rotate	rotate;
 }	t_app;
-
-typedef struct s_ray
-{
-	t_vec3	origin;
-	t_vec3	dir;
-}	t_ray;
 
 #endif //STRUCTS_H

@@ -32,5 +32,6 @@ t_vec3	vec_cross(t_vec3 a, t_vec3 b);
 double	vec_len(t_vec3 v);
 t_vec3	vec_norm(t_vec3 v);
 t_vec3	vec_mul(t_vec3 a, t_vec3 b);
+t_vec3	vec_rotate(t_vec3 v, t_vec3 axis, double angle);
 
 #endif //VECTOR3D_H

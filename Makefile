@@ -57,6 +57,7 @@ PARSE_SRCS	:= parse/parse_scene.c		\
 
 VEC_SRCS	:= vec/vec_basic.c		\
 			   vec/vec_products.c	\
+			   vec/vec_rotate.c		\
 #			   vec/vec_utils.c
 
 CAMERA_SRCS	:= camera/init_camera.c	\
@@ -75,7 +76,11 @@ LIGHT_SRCS	:= light/lighting.c	\
 
 RENDER_SRCS	:= render/window.c		\
 			   render/events.c		\
+			   render/mouse_drag.c	\
+			   render/mouse_rotate.c	\
+			   render/mouse_events.c	\
 			   render/render.c		\
+			   render/render_preview.c	\
 			   render/color_utils.c	\
 #			   render/mlx_utils.c	\
 
