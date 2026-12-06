@@ -14,7 +14,12 @@
 
 static int	on_mouse_press(int button, int x, int y, t_app *app)
 {
-	if (button == Button1)
+	if (button == Button4 || button == Button5)
+	{
+		if (camera_move_depth(app, button))
+			render_scene(app);
+	}
+	else if (button == Button1)
 	{
 		mouse_rotate_end(app);
 		mouse_drag_begin(app, x, y);

@@ -37,5 +37,7 @@ int		mouse_drag_update(t_app *app, int x, int y);
 void	mouse_rotate_begin(t_app *app, int button, int x, int y);
 void	mouse_rotate_end(t_app *app);
 int		mouse_rotate_update(t_app *app, int x, int y);
+int		camera_move_key(t_app *app, int keycode);
+int		camera_move_depth(t_app *app, int button);
 
 #endif //RENDER_H

@@ -48,6 +48,8 @@ int	on_key(int keycode, t_app *app)
 		app->show_help = !app->show_help;
 		present_scene(app);
 	}
+	else if (camera_move_key(app, keycode))
+		render_scene(app);
 	else
 		adjust_preview_step(app, keycode);
 	return (0);

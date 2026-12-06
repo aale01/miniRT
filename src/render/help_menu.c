@@ -35,8 +35,10 @@ static void	draw_help_menu(t_app *app)
 	put_menu_line(app, 98, "Right drag: rotate a plane or cylinder");
 	put_menu_line(app, 120, "Right drag on empty space: rotate camera");
 	put_menu_line(app, 142, "- / =: decrease / increase preview step");
-	put_preview_step(app, 176);
-	put_menu_line(app, 210, "ESC: quit");
+	put_menu_line(app, 164, "Arrow keys: move camera on screen plane");
+	put_menu_line(app, 186, "Mouse wheel: move camera forward / backward");
+	put_preview_step(app, 220);
+	put_menu_line(app, 254, "ESC: quit");
 }
 
 void	present_scene(t_app *app)
