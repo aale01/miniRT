@@ -64,8 +64,8 @@ INTER_SRCS	:= intersect/intersect.c		\
 			   intersect/normal.c			\
 			   intersect/sphere.c			\
 			   intersect/plane.c			\
-#			   intersect/cylinder.c			\
-#			   intersect/cylinder_caps.c
+			   intersect/cylinder.c			\
+			   intersect/cylinder_body.c
 
 LIGHT_SRCS	:= light/lighting.c	\
 #			   light/shadow.c	\

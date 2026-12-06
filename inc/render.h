@@ -6,7 +6,7 @@
 /*   By: abecucci <abecucci@student.42roma.it>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/21 02:21:29 by abecucci          #+#    #+#             */
-/*   Updated: 2026/11/24 17:54:11 by abecucci         ###   ########.fr       */
+/*   Updated: 2026/12/06 14:47:54 by abecucci         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,6 +16,8 @@
 # include "structs.h"
 
 # define KEY_ESC 65307
+
+// (x, y, z) of the scene.rt -> (x, z, -y) of the renderer
 
 int		app_init(t_app *app);
 void	app_destroy(t_app *app);

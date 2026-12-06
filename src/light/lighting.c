@@ -6,7 +6,7 @@
 /*   By: abecucci <abecucci@student.42roma.it>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/24 17:53:21 by abecucci          #+#    #+#             */
-/*   Updated: 2026/12/06 13:57:50 by abecucci         ###   ########.fr       */
+/*   Updated: 2026/12/06 14:23:48 by abecucci         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -50,7 +50,7 @@ t_vec3	shade(t_scene *sc, t_object *obj, t_ray ray, double t)
 	double	diff;
 
 	p = vec_add(ray.origin, vec_scale(ray.dir, t));
-	n = get_normal(obj, p, ray);
+	n = get_normal_object(obj, p, ray);
 	light = vec_scale(sc->ambient.color, sc->ambient.ratio);
 	diff = diffuse_factor(sc, p, n);
 	light = vec_add(light, vec_new(diff, diff, diff));

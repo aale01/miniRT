@@ -18,6 +18,8 @@ double	hit_object(t_object *obj, t_ray ray)
 		return (hit_sphere(obj, ray));
 	if (obj->type == PLANE)
 		return (hit_plane(obj, ray));
+	if (obj->type == CYLINDER)
+		return (hit_cylinder(obj, ray));
 	return (-1.0);
 }
 
