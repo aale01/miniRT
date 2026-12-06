@@ -37,6 +37,7 @@ int	mouse_drag_begin(t_app *app, int x, int y)
 
 	ray = get_ray(&app->scene.camera, x, y);
 	app->drag.object = find_closest(&app->scene, ray, &distance);
+	app->selected = app->drag.object;
 	app->drag.dragging = 0;
 	app->drag.moved = 0;
 	if (!app->drag.object)

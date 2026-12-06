@@ -6,23 +6,30 @@
 /*   By: abecucci <abecucci@student.42roma.it>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/06 19:20:00 by abecucci          #+#    #+#             */
-/*   Updated: 2026/12/06 19:20:00 by abecucci         ###   ########.fr       */
+/*   Updated: 2026/12/06 22:06:11 by abecucci         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minirt.h"
 
-static void	fill_preview_block(t_img *img, int x, int y, int color, int step)
+static int	clamp_sample(int coordinate, int limit)
+{
+	if (coordinate >= limit)
+		return (limit - 1);
+	return (coordinate);
+}
+
+static void	fill_preview_block(t_app *app, int x, int y, int color)
 {
 	int	block_x;
 	int	block_y;
 
 	block_y = y;
-	while (block_y < y + step && block_y < HEIGHT)
+	while (block_y < y + app->preview_step && block_y < HEIGHT)
 	{
 		block_x = x;
-		while (block_x < x + step && block_x < WIDTH)
-			put_pixel(img, block_x++, block_y, color);
+		while (block_x < x + app->preview_step && block_x < WIDTH)
+			put_pixel(&app->img, block_x++, block_y, color);
 		block_y++;
 	}
 }
@@ -31,24 +38,18 @@ static void	render_preview_row(t_app *app, int y)
 {
 	t_ray	ray;
 	int		x;
-	int		sample_x;
-	int		sample_y;
 	int		color;
 	int		step;
 
 	step = app->preview_step;
 	x = 0;
-	sample_y = y + step / 2;
-	if (sample_y >= HEIGHT)
-		sample_y = HEIGHT - 1;
 	while (x < WIDTH)
 	{
-		sample_x = x + step / 2;
-		if (sample_x >= WIDTH)
-			sample_x = WIDTH - 1;
-		ray = get_ray(&app->scene.camera, sample_x, sample_y);
+		ray = get_ray(&app->scene.camera,
+				clamp_sample(x + step / 2, WIDTH),
+				clamp_sample(y + step / 2, HEIGHT));
 		color = color_to_int(trace(&app->scene, ray));
-		fill_preview_block(&app->img, x, y, color, step);
+		fill_preview_block(app, x, y, color);
 		x += step;
 	}
 }

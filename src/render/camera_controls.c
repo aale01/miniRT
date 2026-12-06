@@ -12,18 +12,24 @@
 
 #include "minirt.h"
 
-static void	move_camera(t_app *app, t_vec3 direction, double distance)
+static void	move_target(t_app *app, t_vec3 direction, double distance)
 {
-	app->scene.camera.pos = vec_add(app->scene.camera.pos,
-		vec_scale(direction, distance));
+	t_vec3	*position;
+
+	position = &app->scene.camera.pos;
+	if (app->movement_target == MOVE_TARGET_LIGHT)
+		position = &app->scene.light.pos;
+	*position = vec_add(*position, vec_scale(direction, distance));
 }
 
-int	camera_move_key(t_app *app, int keycode)
+int	scene_move_key(t_app *app, int keycode)
 {
 	t_camera	*cam;
 	double		distance;
 	t_vec3		direction;
 
+	if (app->movement_target == MOVE_TARGET_NONE)
+		return (0);
 	cam = &app->scene.camera;
 	if (keycode == KEY_LEFT || keycode == KEY_RIGHT)
 	{
@@ -37,20 +43,22 @@ int	camera_move_key(t_app *app, int keycode)
 	}
 	else
 		return (0);
-	move_camera(app, direction, distance);
+	move_target(app, direction, distance);
 	return (1);
 }
 
-int	camera_move_depth(t_app *app, int button)
+int	scene_move_depth(t_app *app, int button)
 {
 	double	distance;
 
+	if (app->movement_target == MOVE_TARGET_NONE)
+		return (0);
 	if (button == Button4)
 		distance = CAMERA_MOVE_STEP;
 	else if (button == Button5)
 		distance = -CAMERA_MOVE_STEP;
 	else
 		return (0);
-	move_camera(app, app->scene.camera.dir, distance);
+	move_target(app, app->scene.camera.dir, distance);
 	return (1);
 }

@@ -16,6 +16,8 @@ int	app_init(t_app *app)
 {
 	app->preview_step = PREVIEW_STEP_DEFAULT;
 	app->show_help = 0;
+	app->movement_target = MOVE_TARGET_CAMERA;
+	app->selected = NULL;
 	app->mlx = mlx_init();
 	if (!app->mlx)
 		return (parse_error("mlx: init failed"));

@@ -76,10 +76,12 @@ LIGHT_SRCS	:= light/lighting.c	\
 
 RENDER_SRCS	:= render/window.c		\
 			   render/events.c		\
+			   render/keyboard_events.c		\
 			   render/mouse_drag.c	\
 			   render/mouse_rotate.c	\
 			   render/mouse_events.c	\
 			   render/camera_controls.c	\
+			   render/object_controls.c	\
 			   render/render.c		\
 			   render/render_preview.c	\
 			   render/help_menu.c	\

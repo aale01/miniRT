@@ -33,7 +33,9 @@ void	mouse_rotate_end(t_app *app)
 {
 	int	redraw;
 
-	redraw = app->rotate.rotating && app->rotate.moved;
+	redraw = app->rotate.rotating && app->rotate.moved
+		&& (!app->rotate.object || app->rotate.object->type == PLANE
+			|| app->rotate.object->type == CYLINDER);
 	app->rotate.rotating = 0;
 	app->rotate.object = NULL;
 	app->rotate.moved = 0;
@@ -77,6 +79,7 @@ int	mouse_rotate_update(t_app *app, int x, int y)
 	app->rotate.mouse_y = y;
 	if (dx == 0 && dy == 0)
 		return (0);
+	app->rotate.moved = 1;
 	if (!app->rotate.object)
 		rotate_camera(app, dx, dy);
 	else if (app->rotate.object->type == PLANE
@@ -84,7 +87,6 @@ int	mouse_rotate_update(t_app *app, int x, int y)
 		rotate_object(app, dx, dy);
 	else
 		return (0);
-	app->rotate.moved = 1;
 	render_scene_preview(app);
 	return (1);
 }

@@ -101,16 +101,25 @@ typedef struct s_rotate
 	int			mouse_y;
 }	t_rotate;
 
+typedef enum e_move_target
+{
+	MOVE_TARGET_NONE,
+	MOVE_TARGET_CAMERA,
+	MOVE_TARGET_LIGHT
+}	t_move_target;
+
 typedef struct s_app
 {
-	void		*mlx;
-	void		*win;
-	t_img		img;
-	t_scene		scene;
-	int			preview_step;
-	int			show_help;
-	t_drag		drag;
-	t_rotate	rotate;
+	void			*mlx;
+	void			*win;
+	t_img			img;
+	t_scene			scene;
+	int				preview_step;
+	int				show_help;
+	t_move_target	movement_target;
+	t_object		*selected;
+	t_drag			drag;
+	t_rotate		rotate;
 }	t_app;
 
 #endif //STRUCTS_H
