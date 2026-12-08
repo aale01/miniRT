@@ -6,7 +6,7 @@
 /*   By: abecucci <abecucci@student.42roma.it>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/06 19:20:00 by abecucci          #+#    #+#             */
-/*   Updated: 2026/12/08 20:11:31 by abecucci         ###   ########.fr       */
+/*   Updated: 2026/12/08 20:44:05 by abecucci         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,7 +47,8 @@ static void	render_preview_row(t_app *app, int y)
 	{
 		ray = get_ray(&app->scene.camera,
 				clamp_sample(x + step / 2, app->width),
-				clamp_sample(y + step / 2, app->height), app->width, app->height);
+				clamp_sample(y + step / 2, app->height),
+				app);
 		color = color_to_int(trace(&app->scene, ray));
 		fill_preview_block(app, x, y, color);
 		x += step;

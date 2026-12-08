@@ -6,7 +6,7 @@
 /*   By: abecucci <abecucci@student.42roma.it>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/24 16:50:29 by abecucci          #+#    #+#             */
-/*   Updated: 2026/12/08 20:11:31 by abecucci         ###   ########.fr       */
+/*   Updated: 2026/12/08 20:43:54 by abecucci         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,7 +35,7 @@ void	render_scene(t_app *app)
 		x = 0;
 		while (x < app->width)
 		{
-			ray = get_ray(&app->scene.camera, x, y, app->width, app->height);
+			ray = get_ray(&app->scene.camera, x, y, app);
 			put_pixel(app->img, x, y,
 				color_to_int(trace(&app->scene, ray)));
 			x++;

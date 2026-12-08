@@ -6,7 +6,7 @@
 /*   By: abecucci <abecucci@student.42roma.it>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/06 19:37:19 by abecucci          #+#    #+#             */
-/*   Updated: 2026/12/08 19:54:59 by abecucci         ###   ########.fr       */
+/*   Updated: 2026/12/08 20:25:46 by abecucci         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,15 +30,15 @@
 #define MENU10				"[ / ]: radius - / + (cylinder/sphere)"
 #define MENU11				"ESC: quit"
 
-static void put_menu_line(t_app *app, int y, char *text)
+static void	put_menu_line(t_app *app, int y, char *text)
 {
 	if (app->text_count < 48)
 		app->text[app->text_count++] = mlx_put_string(app->mlx, text, 16, y);
 }
 
-static void put_preview_step(t_app *app, int y)
+static void	put_preview_step(t_app *app, int y)
 {
-	char line[42];
+	char	line[42];
 
 	ft_strlcpy(line, MENU_PREVIEW_STEP, sizeof(line));
 	line[14] = (char)('0' + app->preview_step / 10);
@@ -46,7 +46,7 @@ static void put_preview_step(t_app *app, int y)
 	put_menu_line(app, y, line);
 }
 
-static void put_move_target(t_app *app, int y)
+static void	put_move_target(t_app *app, int y)
 {
 	if (app->movement_target == MOVE_TARGET_LIGHT)
 		put_menu_line(app, y, MENU_ACTIVE_LIGHT);
@@ -56,11 +56,11 @@ static void put_move_target(t_app *app, int y)
 		put_menu_line(app, y, MENU_INACTIVE);
 }
 
-static void draw_help_menu(t_app *app)
+static void	draw_help_menu(t_app *app)
 {
-	int base;
-	int sp;
-	int i;
+	int	base;
+	int	sp;
+	int	i;
 
 	base = 20;
 	sp = 20;
@@ -85,7 +85,7 @@ static void draw_help_menu(t_app *app)
 	put_menu_line(app, base + sp * ++i, MENU11);
 }
 
-void present_scene(t_app *app)
+void	present_scene(t_app *app)
 {
 	while (app->text_count > 0)
 		mlx_delete_image(app->mlx, app->text[--app->text_count]);

@@ -6,7 +6,7 @@
 /*   By: abecucci <abecucci@student.42roma.it>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/06 19:15:00 by abecucci          #+#    #+#             */
-/*   Updated: 2026/12/08 20:15:39 by abecucci         ###   ########.fr       */
+/*   Updated: 2026/12/08 20:45:33 by abecucci         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,9 +18,9 @@ void	mouse_rotate_begin(t_app *app, int button, int x, int y)
 	double	distance;
 
 	app->rotate.object = NULL;
-	if (button == 3)
+	if (button == MLX_MOUSE_BUTTON_RIGHT)
 	{
-		ray = get_ray(&app->scene.camera, x, y, app->width, app->height);
+		ray = get_ray(&app->scene.camera, x, y, app);
 		app->rotate.object = find_closest(&app->scene, ray, &distance);
 	}
 	app->rotate.mouse_x = x;

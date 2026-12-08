@@ -6,14 +6,12 @@
 /*   By: abecucci <abecucci@student.42roma.it>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/21 17:09:54 by abecucci          #+#    #+#             */
-/*   Updated: 2026/12/08 20:14:02 by abecucci         ###   ########.fr       */
+/*   Updated: 2026/12/08 20:24:23 by abecucci         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef DEFINES_H
 # define DEFINES_H
-
-// # include "MLX42/MLX42.h"
 
 # define SUCCESS		0
 # define FAILURE		1
@@ -34,7 +32,6 @@
 # define KEY_RADIUS_UP			MLX_KEY_RIGHT_BRACKET
 # define KEY_HEIGHT_DOWN		MLX_KEY_COMMA
 # define KEY_HEIGHT_UP			MLX_KEY_PERIOD
-
 
 # define ROTATION_SPEED		0.01
 # define CAMERA_MOVE_STEP	1.0

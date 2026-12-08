@@ -6,7 +6,7 @@
 /*   By: abecucci <abecucci@student.42roma.it>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/21 02:34:07 by abecucci          #+#    #+#             */
-/*   Updated: 2026/12/08 20:15:08 by abecucci         ###   ########.fr       */
+/*   Updated: 2026/12/08 20:27:06 by abecucci         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,7 +40,8 @@ void	app_destroy(t_app *app)
 
 void	put_pixel(mlx_image_t *img, int x, int y, int color)
 {
-	if (x < 0 || (uint32_t)x >= img->width || y < 0 || (uint32_t)y >= img->height)
+	if (x < 0 || (uint32_t)x >= img->width
+		|| y < 0 || (uint32_t)y >= img->height)
 		return ;
 	mlx_put_pixel(img, (uint32_t)x, (uint32_t)y, (uint32_t)color);
 }
