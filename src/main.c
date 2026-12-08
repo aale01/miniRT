@@ -20,16 +20,16 @@ int	main(int argc, char **argv)
 		return (parse_error("usage: ./miniRT scene.rt"));
 	ft_bzero(&app, sizeof(t_app));
 	if (!parse_scene(argv[1], &app.scene))
-		return (FAILURE);
+		return (EXIT_FAILURE);
 	camera_init(&app.scene.camera);
 	if (!app_init(&app))
 	{
 		app_destroy(&app);
-		return (FAILURE);
+		return (EXIT_FAILURE);
 	}
 	render_scene(&app);
 	setup_hooks(&app);
 	mlx_loop(app.mlx);
 	app_destroy(&app);
-	return (SUCCESS);
+	return (EXIT_SUCCESS);
 }
