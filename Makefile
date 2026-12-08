@@ -41,9 +41,6 @@ INCDIR		:= inc
 OBJDIR		:= $(SRCSDIR)/obj
 
 CORE_SRCS	:= main.c			\
-#			   init_scene.c		\
-#			   free_memory.c	\
-#			   error.c
 
 PARSE_SRCS	:= parse/parse_scene.c		\
 			   parse/read_scene_utils.c	\
@@ -53,12 +50,10 @@ PARSE_SRCS	:= parse/parse_scene.c		\
 			   parse/parse_values.c		\
 			   parse/parse_utils.c	\
 			   parse/scene_utils.c		\
-#			   parse/validate_utils.c
 
 VEC_SRCS	:= vec/vec_basic.c		\
 			   vec/vec_products.c	\
 			   vec/vec_rotate.c		\
-#			   vec/vec_utils.c
 
 CAMERA_SRCS	:= camera/init_camera.c	\
 			   camera/get_ray.c
@@ -71,8 +66,6 @@ INTER_SRCS	:= intersect/intersect.c		\
 			   intersect/cylinder_body.c
 
 LIGHT_SRCS	:= light/lighting.c	\
-#			   light/shadow.c	\
-#			   light/color.c
 
 RENDER_SRCS	:= render/window.c		\
 			   render/events.c		\
@@ -86,14 +79,9 @@ RENDER_SRCS	:= render/window.c		\
 			   render/render_preview.c	\
 			   render/help_menu.c	\
 			   render/color_utils.c	\
-#			   render/mlx_utils.c	\
-
-#UTILS_SRCS	:= utils/color_utils.c		\
-#			   utils/scene_utils.c		\
-#			   utils/read_scene_utils.c	\
 
 SRCS		:= $(CORE_SRCS) $(PARSE_SRCS) $(VEC_SRCS) $(CAMERA_SRCS) \
-			   $(INTER_SRCS) $(LIGHT_SRCS) $(RENDER_SRCS) $(UTILS_SRCS)
+			   $(INTER_SRCS) $(LIGHT_SRCS) $(RENDER_SRCS)
 OBJS		:= $(addprefix $(OBJDIR)/, $(SRCS:.c=.o))
 DEPS		:= $(OBJS:.o=.d)
 
