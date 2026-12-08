@@ -29,7 +29,7 @@ static void	fill_preview_block(t_app *app, int x, int y, int color)
 	{
 		block_x = x;
 		while (block_x < x + app->preview_step && block_x < WIDTH)
-			put_pixel(&app->img, block_x++, block_y, color);
+			put_pixel(app->img, block_x++, block_y, color);
 		block_y++;
 	}
 }

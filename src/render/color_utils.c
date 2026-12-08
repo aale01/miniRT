@@ -23,5 +23,8 @@ static int	to_byte(double v)
 
 int	color_to_int(t_vec3 c)
 {
-	return (to_byte(c.x) << 16 | to_byte(c.y) << 8 | to_byte(c.z));
+	return (to_byte(c.x) << 24
+		| to_byte(c.y) << 16
+		| to_byte(c.z) << 8
+		| 0xFF);
 }

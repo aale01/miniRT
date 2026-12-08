@@ -31,15 +31,15 @@ int	scene_move_key(t_app *app, int keycode)
 	if (app->movement_target == MOVE_TARGET_NONE)
 		return (0);
 	cam = &app->scene.camera;
-	if (keycode == KEY_LEFT || keycode == KEY_RIGHT)
+	if (keycode == MLX_KEY_LEFT || keycode == MLX_KEY_RIGHT)
 	{
 		direction = cam->right;
-		distance = CAMERA_MOVE_STEP * (2 * (keycode == KEY_RIGHT) - 1);
+		distance = CAMERA_MOVE_STEP * (2 * (keycode == MLX_KEY_RIGHT) - 1);
 	}
-	else if (keycode == KEY_UP || keycode == KEY_DOWN)
+	else if (keycode == MLX_KEY_UP || keycode == MLX_KEY_DOWN)
 	{
 		direction = cam->up;
-		distance = CAMERA_MOVE_STEP * (2 * (keycode == KEY_UP) - 1);
+		distance = CAMERA_MOVE_STEP * (2 * (keycode == MLX_KEY_UP) - 1);
 	}
 	else
 		return (0);
@@ -53,9 +53,9 @@ int	scene_move_depth(t_app *app, int button)
 
 	if (app->movement_target == MOVE_TARGET_NONE)
 		return (0);
-	if (button == Button4)
+	if (button == 4)
 		distance = CAMERA_MOVE_STEP;
-	else if (button == Button5)
+	else if (button == 5)
 		distance = -CAMERA_MOVE_STEP;
 	else
 		return (0);

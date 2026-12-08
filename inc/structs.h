@@ -74,15 +74,6 @@ typedef struct s_scene
 	int			has_light;
 }	t_scene;
 
-typedef struct s_img
-{
-	void	*ptr;
-	char	*addr;
-	int		bpp;
-	int		line_len;
-	int		endian;
-}	t_img;
-
 typedef struct s_drag
 {
 	t_object	*object;
@@ -110,9 +101,10 @@ typedef enum e_move_target
 
 typedef struct s_app
 {
-	void			*mlx;
-	void			*win;
-	t_img			img;
+	mlx_t			*mlx;
+	mlx_image_t	*text[48];
+	int			text_count;
+	mlx_image_t		*img;
 	t_scene			scene;
 	int				preview_step;
 	int				show_help;

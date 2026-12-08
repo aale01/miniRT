@@ -1,27 +1,15 @@
-/* ************************************************************************** */
-/*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   mouse_events.c                                     :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: abecucci <abecucci@student.42roma.it>      +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/06 19:15:00 by abecucci          #+#    #+#             */
-/*   Updated: 2026/12/06 19:15:00 by abecucci         ###   ########.fr       */
-/*                                                                            */
-/* ************************************************************************** */
-
 #include "minirt.h"
 
-static int	on_mouse_press(int button, int x, int y, t_app *app)
+static void mouse_button(mouse_key_t button, action_t action,
+	modifier_key_t mods, void *param)
 {
-	t_object	*previous;
-
-	if (button == Button4 || button == Button5)
-	{
-		if (scene_move_depth(app, button))
-			render_scene(app);
-	}
-	else if (button == Button1)
+	t_app *app = param;
+	int x;
+	int y;
+	t_object *previous;
+	(void)mods;
+	mlx_get_mouse_pos(app->mlx, &x, &y);
+	if (action == MLX_PRESS && button == MLX_MOUSE_BUTTON_LEFT)
 	{
 		mouse_rotate_end(app);
 		previous = app->selected;
@@ -29,47 +17,40 @@ static int	on_mouse_press(int button, int x, int y, t_app *app)
 		if (app->selected != previous)
 			present_scene(app);
 	}
-	else if (button == Button2 || button == Button3)
+	else if (action == MLX_RELEASE && button == MLX_MOUSE_BUTTON_LEFT)
+		mouse_drag_end(app);
+	else if (action == MLX_PRESS && button != MLX_MOUSE_BUTTON_LEFT)
 	{
 		mouse_drag_end(app);
-		mouse_rotate_begin(app, button, x, y);
+		mouse_rotate_begin(app, button == MLX_MOUSE_BUTTON_MIDDLE ? 2 : 3, x, y);
 	}
-	return (0);
-}
-
-static int	on_mouse_release(int button, int x, int y, t_app *app)
-{
-	int	deselected;
-
-	(void)x;
-	(void)y;
-	if (button == Button1)
-		mouse_drag_end(app);
-	else if (button == Button2 || button == Button3)
+	else if (action == MLX_RELEASE)
 	{
-		deselected = (button == Button3 && app->selected
-				&& app->rotate.object == app->selected
-				&& !app->rotate.moved);
-		if (deselected)
-			app->selected = NULL;
 		mouse_rotate_end(app);
-		if (deselected)
+		if (button == MLX_MOUSE_BUTTON_RIGHT && app->selected)
 			present_scene(app);
 	}
-	return (0);
 }
 
-static int	on_mouse_motion(int x, int y, t_app *app)
+static void mouse_cursor(double x, double y, void *param)
 {
-	if (mouse_drag_update(app, x, y))
-		return (0);
-	mouse_rotate_update(app, x, y);
-	return (0);
+	t_app *app = param;
+	if (mouse_drag_update(app, (int)x, (int)y))
+		return ;
+	mouse_rotate_update(app, (int)x, (int)y);
 }
 
-void	setup_mouse_hooks(t_app *app)
+static void mouse_scroll(double x, double y, void *param)
 {
-	mlx_hook(app->win, ButtonPress, ButtonPressMask, on_mouse_press, app);
-	mlx_hook(app->win, ButtonRelease, ButtonReleaseMask, on_mouse_release, app);
-	mlx_hook(app->win, MotionNotify, PointerMotionMask, on_mouse_motion, app);
+	t_app *app = param;
+	(void)x;
+	if (y != 0 && scene_move_depth(app, y > 0 ? 4 : 5))
+		render_scene(app);
+}
+
+void setup_mouse_hooks(t_app *app)
+{
+	mlx_mouse_hook(app->mlx, mouse_button, app);
+	mlx_cursor_hook(app->mlx, mouse_cursor, app);
+	mlx_scroll_hook(app->mlx, mouse_scroll, app);
 }

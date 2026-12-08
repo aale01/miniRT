@@ -18,7 +18,7 @@ void	mouse_rotate_begin(t_app *app, int button, int x, int y)
 	double	distance;
 
 	app->rotate.object = NULL;
-	if (button == Button3)
+	if (button == 3)
 	{
 		ray = get_ray(&app->scene.camera, x, y);
 		app->rotate.object = find_closest(&app->scene, ray, &distance);

@@ -36,7 +36,7 @@ void	render_scene(t_app *app)
 		while (x < WIDTH)
 		{
 			ray = get_ray(&app->scene.camera, x, y);
-			put_pixel(&app->img, x, y,
+			put_pixel(app->img, x, y,
 				color_to_int(trace(&app->scene, ray)));
 			x++;
 		}

@@ -17,8 +17,10 @@
 # include <unistd.h>
 # include <stdlib.h>
 # include <math.h>
-# include <X11/X.h>
-# include "mlx.h"
+# include <stdbool.h>
+# include <stdint.h>
+# include "MLX42/MLX42.h"
+# include "MLX42/MLX42_Int.h"
 # include "libft.h"
 
 #endif //EXTERNAL_LIBRARIES_H

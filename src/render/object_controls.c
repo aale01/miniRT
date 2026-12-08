@@ -67,6 +67,8 @@ void	show_selected_object(t_app *app, int y)
 		label = "Selected: cylinder";
 	else if (app->selected && app->selected->type == PLANE)
 		label = "Selected: plane";
-	mlx_string_put(app->mlx, app->win, 17, y + 1, 0x000000, label);
-	mlx_string_put(app->mlx, app->win, 16, y, 0xFFFFFF, label);
+	if (app->text_count < 48)
+		app->text[app->text_count++] = mlx_put_string(app->mlx, label, 17, y + 1);
+	if (app->text_count < 48)
+		app->text[app->text_count++] = mlx_put_string(app->mlx, label, 16, y);
 }

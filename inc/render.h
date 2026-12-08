@@ -17,10 +17,10 @@
 
 int		app_init(t_app *app);
 void	app_destroy(t_app *app);
-void	put_pixel(t_img *img, int x, int y, int color);
-int		on_close(t_app *app);
+void	put_pixel(mlx_image_t *img, int x, int y, int color);
+void	on_close(void *param);
 int		on_key(int keycode, t_app *app);
-int		on_expose(void *param);
+
 void	setup_hooks(t_app *app);
 void	render_scene(t_app *app);
 void	render_scene_preview(t_app *app);

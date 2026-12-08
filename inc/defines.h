@@ -13,6 +13,8 @@
 #ifndef DEFINES_H
 # define DEFINES_H
 
+// # include "MLX42/MLX42.h"
+
 # define SUCCESS		0
 # define FAILURE		1
 # define EXIT_SUCCESS	0
@@ -23,20 +25,16 @@
 # define WIDTH	800
 # define HEIGHT	600
 
-# define KEY_ESC				65307
-# define KEY_HELP				104
-# define KEY_MOVE_CAMERA		99
-# define KEY_MOVE_LIGHT			108
-# define KEY_LEFT				65361
-# define KEY_UP					65362
-# define KEY_RIGHT				65363
-# define KEY_DOWN				65364
-# define KEY_PREVIEW_STEP_DOWN	45
-# define KEY_PREVIEW_STEP_UP	61
-# define KEY_RADIUS_DOWN		91
-# define KEY_RADIUS_UP			93
-# define KEY_HEIGHT_DOWN		44
-# define KEY_HEIGHT_UP			46
+# define KEY_HELP MLX_KEY_H
+# define KEY_MOVE_CAMERA MLX_KEY_C
+# define KEY_MOVE_LIGHT MLX_KEY_L
+# define KEY_PREVIEW_STEP_DOWN MLX_KEY_MINUS
+# define KEY_PREVIEW_STEP_UP MLX_KEY_EQUAL
+# define KEY_RADIUS_DOWN MLX_KEY_LEFT_BRACKET
+# define KEY_RADIUS_UP MLX_KEY_RIGHT_BRACKET
+# define KEY_HEIGHT_DOWN MLX_KEY_COMMA
+# define KEY_HEIGHT_UP MLX_KEY_PERIOD
+
 
 # define ROTATION_SPEED		0.01
 # define CAMERA_MOVE_STEP	1.0

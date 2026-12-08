@@ -18,40 +18,27 @@ int	app_init(t_app *app)
 	app->show_help = 0;
 	app->movement_target = MOVE_TARGET_CAMERA;
 	app->selected = NULL;
-	app->mlx = mlx_init();
+	app->mlx = mlx_init(WIDTH, HEIGHT, "miniRT", true);
 	if (!app->mlx)
 		return (parse_error("mlx: init failed"));
-	app->win = mlx_new_window(app->mlx, WIDTH, HEIGHT, "miniRT");
-	if (!app->win)
-		return (parse_error("mlx: window creation failed"));
-	app->img.ptr = mlx_new_image(app->mlx, WIDTH, HEIGHT);
-	if (!app->img.ptr)
+	app->img = mlx_new_image(app->mlx, WIDTH, HEIGHT);
+	if (!app->img)
 		return (parse_error("mlx: image creation failed"));
-	app->img.addr = mlx_get_data_addr(app->img.ptr, &app->img.bpp,
-			&app->img.line_len, &app->img.endian);
+	if (mlx_image_to_window(app->mlx, app->img, 0, 0) < 0)
+		return (parse_error("mlx: image display failed"));
 	return (1);
 }
 
 void	app_destroy(t_app *app)
 {
-	if (app->img.ptr)
-		mlx_destroy_image(app->mlx, app->img.ptr);
-	if (app->win)
-		mlx_destroy_window(app->mlx, app->win);
 	if (app->mlx)
-	{
-		mlx_destroy_display(app->mlx);
-		free(app->mlx);
-	}
+		mlx_terminate(app->mlx);
 	scene_free(&app->scene);
 }
 
-void	put_pixel(t_img *img, int x, int y, int color)
+void	put_pixel(mlx_image_t *img, int x, int y, int color)
 {
-	char	*dst;
-
 	if (x < 0 || x >= WIDTH || y < 0 || y >= HEIGHT)
 		return ;
-	dst = img->addr + y * img->line_len + x * (img->bpp / 8);
-	*(unsigned int *)dst = color;
+	mlx_put_pixel(img, (uint32_t)x, (uint32_t)y, (uint32_t)color);
 }

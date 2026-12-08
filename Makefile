@@ -27,12 +27,12 @@ LIBFT_DIR	:= libft
 LIBFT_LIB	:= $(LIBFT_DIR)/libft.a
 LIBFT_INC	:= -I$(LIBFT_DIR)
 
-# -------------------------------- MiniLibX ---------------------------------- #
+# ---------------------------------- MLX42 ----------------------------------- #
 
-MLX_DIR		:= mlx_linux
+MLX_DIR		:= MLX42
 MLX_LIB		:= $(MLX_DIR)/build/libmlx42.a
 MLX_FLAGS	:= -ldl -lglfw -pthread -lm
-MLX_INC		:= -Iinclude -I$(MLX_DIR)/include
+MLX_INC		:= -I$(MLX_DIR)/include
 
 # ------------------------------- Sorgenti ----------------------------------- #
 
@@ -109,15 +109,16 @@ $(NAME): $(LIBFT_LIB) $(MLX_LIB) $(OBJS)
 	printf "$(RESET)\n"
 	printf "$(GREEN)$(BOLD)  ✔ $(NAME) compiled!$(RESET)\n\n"
 
-# Libft e MiniLibX vengono compilate solo se mancano
+# Libft e MLX42 vengono compilate solo se mancano
 $(LIBFT_LIB):
 	printf "\n$(YELLOW)Building Libft...$(RESET)\n"
 	$(MAKE) -C $(LIBFT_DIR)
 
 $(MLX_LIB):
-	printf "\n$(YELLOW)Building MiniLibX...$(RESET)\n"
-	$(MAKE) -C $(MLX_DIR) > /dev/null 2>&1
-	printf "$(GREEN)MiniLibX archive created!$(RESET)\n\n"
+	printf "\n$(YELLOW)Building MLX42...$(RESET)\n"
+	cmake -S $(MLX_DIR) -B $(MLX_DIR)/build #> /dev/null 2>&1
+	cmake --build $(MLX_DIR)/build -j4 #> /dev/null 2>&1
+	printf "$(GREEN)MLX42 archive created!$(RESET)\n\n"
 
 $(OBJDIR)/%.o: $(SRCSDIR)/%.c
 	mkdir -p $(dir $@)
@@ -135,13 +136,13 @@ $(OBJDIR)/%.o: $(SRCSDIR)/%.c
 
 clean:
 	$(MAKE) -C $(LIBFT_DIR) clean
-	$(MAKE) -C $(MLX_DIR) clean > /dev/null 2>&1
+	cmake --build $(MLX_DIR)/build --target clean > /dev/null 2>&1
 	rm -rf $(OBJS) $(DEPS)
 	printf "$(RED)$(NAME) objects deleted!$(RESET)\n"
 
 fclean:
 	$(MAKE) -C $(LIBFT_DIR) fclean
-	$(MAKE) -C $(MLX_DIR) clean > /dev/null 2>&1
+	cmake --build $(MLX_DIR)/build --target clean > /dev/null 2>&1
 	rm -rf $(NAME) $(OBJDIR)
 	printf "$(RED)$(NAME) and objects deleted!$(RESET)\n"
 

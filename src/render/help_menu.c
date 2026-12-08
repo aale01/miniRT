@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: abecucci <abecucci@student.42roma.it>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/06 19:36:00 by abecucci          #+#    #+#             */
-/*   Updated: 2026/12/06 20:53:06 by abecucci         ###   ########.fr       */
+/*   Created: 2026/12/06 19:37:19 by abecucci          #+#    #+#             */
+/*   Updated: 2026/12/08 19:54:59 by abecucci         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,24 +30,23 @@
 #define MENU10				"[ / ]: radius - / + (cylinder/sphere)"
 #define MENU11				"ESC: quit"
 
-// writes with a black background
-static void	put_menu_line(t_app *app, int y, char *text)
+static void put_menu_line(t_app *app, int y, char *text)
 {
-	mlx_string_put(app->mlx, app->win, 17, y + 1, 0x000000, text);
-	mlx_string_put(app->mlx, app->win, 16, y, 0xFFFFFF, text);
+	if (app->text_count < 48)
+		app->text[app->text_count++] = mlx_put_string(app->mlx, text, 16, y);
 }
 
-static void	put_preview_step(t_app *app, int y)
+static void put_preview_step(t_app *app, int y)
 {
-	char	line[42];
+	char line[42];
 
 	ft_strlcpy(line, MENU_PREVIEW_STEP, sizeof(line));
-	line[14] = '0' + app->preview_step / 10;
-	line[15] = '0' + app->preview_step % 10;
+	line[14] = (char)('0' + app->preview_step / 10);
+	line[15] = (char)('0' + app->preview_step % 10);
 	put_menu_line(app, y, line);
 }
 
-static void	put_move_target(t_app *app, int y)
+static void put_move_target(t_app *app, int y)
 {
 	if (app->movement_target == MOVE_TARGET_LIGHT)
 		put_menu_line(app, y, MENU_ACTIVE_LIGHT);
@@ -57,11 +56,11 @@ static void	put_move_target(t_app *app, int y)
 		put_menu_line(app, y, MENU_INACTIVE);
 }
 
-static void	draw_help_menu(t_app *app)
+static void draw_help_menu(t_app *app)
 {
-	int	base;
-	int	sp;
-	int	i;
+	int base;
+	int sp;
+	int i;
 
 	base = 20;
 	sp = 20;
@@ -86,9 +85,10 @@ static void	draw_help_menu(t_app *app)
 	put_menu_line(app, base + sp * ++i, MENU11);
 }
 
-void	present_scene(t_app *app)
+void present_scene(t_app *app)
 {
-	mlx_put_image_to_window(app->mlx, app->win, app->img.ptr, 0, 0);
+	while (app->text_count > 0)
+		mlx_delete_image(app->mlx, app->text[--app->text_count]);
 	if (app->show_help)
 		draw_help_menu(app);
 	else

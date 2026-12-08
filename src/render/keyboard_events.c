@@ -45,7 +45,7 @@ static void	toggle_move_target(t_app *app, t_move_target target)
 
 int	on_key(int keycode, t_app *app)
 {
-	if (keycode == KEY_ESC)
+	if (keycode == MLX_KEY_ESCAPE)
 		on_close(app);
 	else if (keycode == KEY_MOVE_LIGHT && app->scene.has_light)
 		toggle_move_target(app, MOVE_TARGET_LIGHT);
