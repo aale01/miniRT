@@ -6,7 +6,7 @@
 /*   By: abecucci <abecucci@student.42roma.it>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/06 18:46:45 by abecucci          #+#    #+#             */
-/*   Updated: 2026/12/06 18:48:48 by abecucci         ###   ########.fr       */
+/*   Updated: 2026/12/08 20:11:44 by abecucci         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,7 +18,7 @@ static int	get_drag_point(t_app *app, int x, int y, t_vec3 *point)
 	double	denom;
 	double	distance;
 
-	ray = get_ray(&app->scene.camera, x, y);
+	ray = get_ray(&app->scene.camera, x, y, app->width, app->height);
 	denom = vec_dot(ray.dir, app->scene.camera.dir);
 	if (fabs(denom) < EPSILON)
 		return (0);
@@ -35,7 +35,7 @@ int	mouse_drag_begin(t_app *app, int x, int y)
 	t_ray	ray;
 	double	distance;
 
-	ray = get_ray(&app->scene.camera, x, y);
+	ray = get_ray(&app->scene.camera, x, y, app->width, app->height);
 	app->drag.object = find_closest(&app->scene, ray, &distance);
 	app->selected = app->drag.object;
 	app->drag.dragging = 0;

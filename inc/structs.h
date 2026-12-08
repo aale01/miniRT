@@ -6,7 +6,7 @@
 /*   By: abecucci <abecucci@student.42roma.it>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/20 21:05:30 by abecucci          #+#    #+#             */
-/*   Updated: 2026/12/06 17:18:13 by abecucci         ###   ########.fr       */
+/*   Updated: 2026/12/08 20:12:43 by abecucci         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -102,9 +102,11 @@ typedef enum e_move_target
 typedef struct s_app
 {
 	mlx_t			*mlx;
-	mlx_image_t	*text[48];
-	int			text_count;
+	mlx_image_t		*text[48];
+	int				text_count;
 	mlx_image_t		*img;
+	int32_t			width;
+	int32_t			height;
 	t_scene			scene;
 	int				preview_step;
 	int				show_help;

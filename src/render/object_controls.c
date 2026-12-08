@@ -68,7 +68,5 @@ void	show_selected_object(t_app *app, int y)
 	else if (app->selected && app->selected->type == PLANE)
 		label = "Selected: plane";
 	if (app->text_count < 48)
-		app->text[app->text_count++] = mlx_put_string(app->mlx, label, 17, y + 1);
-	if (app->text_count < 48)
 		app->text[app->text_count++] = mlx_put_string(app->mlx, label, 16, y);
 }

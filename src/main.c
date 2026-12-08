@@ -21,12 +21,12 @@ int	main(int argc, char **argv)
 	ft_bzero(&app, sizeof(t_app));
 	if (!parse_scene(argv[1], &app.scene))
 		return (EXIT_FAILURE);
-	camera_init(&app.scene.camera);
 	if (!app_init(&app))
 	{
 		app_destroy(&app);
 		return (EXIT_FAILURE);
 	}
+	camera_init(&app.scene.camera, app.width, app.height);
 	render_scene(&app);
 	setup_hooks(&app);
 	mlx_loop(app.mlx);

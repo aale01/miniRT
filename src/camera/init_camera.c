@@ -12,7 +12,7 @@
 
 #include "minirt.h"
 
-void	camera_init(t_camera *cam)
+void	camera_init(t_camera *cam, int width, int height)
 {
 	t_vec3	world_up;
 
@@ -22,5 +22,5 @@ void	camera_init(t_camera *cam)
 	cam->right = vec_norm(vec_cross(cam->dir, world_up));
 	cam->up = vec_cross(cam->right, cam->dir);
 	cam->half_w = tan((cam->fov / 2) * M_PI / 180.0);
-	cam->half_h = cam->half_w * (double)HEIGHT / (double)WIDTH;
+	cam->half_h = cam->half_w * (double)height / (double)width;
 }

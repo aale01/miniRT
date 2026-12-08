@@ -6,7 +6,7 @@
 /*   By: abecucci <abecucci@student.42roma.it>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/06 19:15:00 by abecucci          #+#    #+#             */
-/*   Updated: 2026/12/06 19:15:00 by abecucci         ###   ########.fr       */
+/*   Updated: 2026/12/08 20:15:39 by abecucci         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,7 +20,7 @@ void	mouse_rotate_begin(t_app *app, int button, int x, int y)
 	app->rotate.object = NULL;
 	if (button == 3)
 	{
-		ray = get_ray(&app->scene.camera, x, y);
+		ray = get_ray(&app->scene.camera, x, y, app->width, app->height);
 		app->rotate.object = find_closest(&app->scene, ray, &distance);
 	}
 	app->rotate.mouse_x = x;
@@ -51,7 +51,7 @@ static void	rotate_camera(t_app *app, int dx, int dy)
 	cam->dir = vec_rotate(cam->dir, cam->up, -dx * ROTATION_SPEED);
 	cam->dir = vec_rotate(cam->dir, cam->right, -dy * ROTATION_SPEED);
 	cam->dir = vec_norm(cam->dir);
-	camera_init(cam);
+	camera_init(cam, app->width, app->height);
 }
 
 static void	rotate_object(t_app *app, int dx, int dy)

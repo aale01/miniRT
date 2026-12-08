@@ -6,7 +6,7 @@
 /*   By: abecucci <abecucci@student.42roma.it>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/21 17:09:54 by abecucci          #+#    #+#             */
-/*   Updated: 2026/12/07 20:37:38 by abecucci         ###   ########.fr       */
+/*   Updated: 2026/12/08 20:14:02 by abecucci         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,18 +22,18 @@
 
 # define EPSILON	1e-6
 
-# define WIDTH	800
-# define HEIGHT	600
+# define WINDOW_WIDTH_DEFAULT	800
+# define WINDOW_HEIGHT_DEFAULT	600
 
-# define KEY_HELP MLX_KEY_H
-# define KEY_MOVE_CAMERA MLX_KEY_C
-# define KEY_MOVE_LIGHT MLX_KEY_L
-# define KEY_PREVIEW_STEP_DOWN MLX_KEY_MINUS
-# define KEY_PREVIEW_STEP_UP MLX_KEY_EQUAL
-# define KEY_RADIUS_DOWN MLX_KEY_LEFT_BRACKET
-# define KEY_RADIUS_UP MLX_KEY_RIGHT_BRACKET
-# define KEY_HEIGHT_DOWN MLX_KEY_COMMA
-# define KEY_HEIGHT_UP MLX_KEY_PERIOD
+# define KEY_HELP				MLX_KEY_H
+# define KEY_MOVE_CAMERA		MLX_KEY_C
+# define KEY_MOVE_LIGHT			MLX_KEY_L
+# define KEY_PREVIEW_STEP_DOWN	MLX_KEY_MINUS
+# define KEY_PREVIEW_STEP_UP	MLX_KEY_EQUAL
+# define KEY_RADIUS_DOWN		MLX_KEY_LEFT_BRACKET
+# define KEY_RADIUS_UP			MLX_KEY_RIGHT_BRACKET
+# define KEY_HEIGHT_DOWN		MLX_KEY_COMMA
+# define KEY_HEIGHT_UP			MLX_KEY_PERIOD
 
 
 # define ROTATION_SPEED		0.01
