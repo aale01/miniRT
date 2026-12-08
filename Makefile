@@ -30,9 +30,9 @@ LIBFT_INC	:= -I$(LIBFT_DIR)
 # -------------------------------- MiniLibX ---------------------------------- #
 
 MLX_DIR		:= mlx_linux
-MLX_LIB		:= $(MLX_DIR)/libmlx_Linux.a
-MLX_FLAGS	:= -lXext -lX11 -lm -lz
-MLX_INC		:= -I/usr/include -I$(MLX_DIR)
+MLX_LIB		:= $(MLX_DIR)/build/libmlx42.a
+MLX_FLAGS	:= -ldl -lglfw -pthread -lm
+MLX_INC		:= -Iinclude -I$(MLX_DIR)/include
 
 # ------------------------------- Sorgenti ----------------------------------- #
 
