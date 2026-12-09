@@ -21,8 +21,9 @@ The renderer supports spheres, infinite planes, and finite closed cylinders. A s
     - [Minimal scene](#minimal-scene)
   - [Interactive controls](#interactive-controls)
 - [Test Scenes](#test-scenes)
-  - [Peer-evaluation scene pack](#peer-evaluation-scene-pack)
-  - [Example scenes](#example-scenes)
+  - [Peer-evaluation scene pack (corr-sheet)](#peer-evaluation-scene-pack-corr-sheet)
+  - [Peer-evaluation scene pack (plus)](#peer-evaluation-scene-pack-plus)
+  - [Example scene pack](#example-scene-pack)
 - [Technical choices](#technical-choices)
   - [Rendering model and current limitations](#rendering-model-and-current-limitations)
   - [Lighting and shadows](#lighting-and-shadows)
@@ -163,19 +164,44 @@ The window initially marks the camera as the active movement target. `C` and `L`
 
 Mouse drags redraw a block-sampled preview while moving and perform a full render when the drag ends. Camera rotation updates the camera basis; plane/cylinder rotation changes the object's stored normal/axis. The controls are extra interactive conveniences—the scene file itself remains the way to define the initial camera, light, and objects.
 
+
 ## Test Scenes
 
-### Peer-evaluation scene pack
+### Peer-evaluation scene pack (corr-sheet)
 
-You can find these files in the `scenes/peer_eval/` directory.
+You can find these files in the `scenes/peer_eval/corr-sheet` directory.
 
-Run the valid scenes from the project root, for example:
+Run each scene from the repository root, for example:
 
-    ./miniRT scenes/peer_eval/00_required_elements.rt
+```sh
+./miniRT scenes/peer_eval/corr-sheet/00_basic_sphere.rt
+```
+or use the `zenity` picker with the `run.sh` script.
 
-or use the `zenity` picker.
+| Scene | Correction sheet test |
+| --- | --- |
+| `00_basic_sphere.rt` | Sphere centered at the origin |
+| `01_basic_plane_z0.rt` | Plane with z = 0 |
+| `02_basic_cylinder_y.rt` | Cylinder along the y axis |
+| `03_translation_two_spheres.rt` | Two coincident spheres; select and drag one along the camera direction by more than its diameter |
+| `04_rotation_cylinder_y.rt` | Cylinder along y; rotate it 90 degrees around z using right-button drag on the cylinder |
+| `05_intersection_sphere_cylinder.rt` | Intersecting sphere and cylinder |
+| `06_repeated_objects.rt` | Two spheres, two cylinders, and a plane |
+| `07_camera_from_x.rt` | Camera on x axis, aimed at the origin |
+| `08_camera_from_y.rt` | Camera on y axis, aimed at the origin |
+| `09_camera_from_z.rt` | Camera on z axis, aimed at the origin |
+| `10_camera_random_position.rt` | Camera at an off-axis, non-diagonal position, aimed at the origin |
+| `11_brightness_sphere_origin.rt` | Side-lit sphere at the origin |
+| `12_brightness_sphere_translated.rt` | Side-lit sphere at a translated position |
+| `13_shadow_sphere_on_plane.rt` | Sphere shadow on a plane, viewed from the side |
+| `14_complex_shadows.rt` | Multi-object scene for checking overlapping shadows |
 
-The valid scenes are:
+
+### Peer-evaluation scene pack (plus)
+
+You can find these files in the `scenes/peer_eval/corr-plus` directory.
+
+other valid scenes for the evaluation are:
 
 | File | Focus |
 | --- | --- |
@@ -190,13 +216,12 @@ The valid scenes are:
 | `08_optional_light_color.rt` | Optional point-light RGB field and colored objects. |
 | `09_wide_fov.rt` | Wide but valid 120-degree horizontal field of view. |
 
+**NOTE - invalid scenes**
+
 Files under `invalid/` are intentionally malformed parser inputs. Run them one
 at a time; each should print a self-explained error and exit without opening the render window.
 They are not scenes expected to render successfully.
 
-This focused pack supplements the existing examples in `scenes/`; it does not
-replace or modify them. The parser accepts literal spaces between fields and
-comma-separated vectors without spaces, as used in these files.
 
 ### Example scene pack
 
