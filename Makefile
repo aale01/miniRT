@@ -24,13 +24,15 @@ RESET		:= \033[0m
 # --------------------------------- Libft ------------------------------------ #
 
 LIBFT_DIR	:= libft
-LIBFT_LIB	:= $(LIBFT_DIR)/libft.a
+LIBFT_ARC	:= $(LIBFT_DIR).a
+LIBFT_LIB	:= $(LIBFT_DIR)/$(LIBFT_ARC)
 LIBFT_INC	:= -I$(LIBFT_DIR)
 
 # -------------------------------- MiniLibX ---------------------------------- #
 
-MLX_DIR		:= mlx_linux
-MLX_LIB		:= $(MLX_DIR)/libmlx_Linux.a
+MLX_DIR		:= mlx_Linux
+MLX_ARC		:= lib$(MLX_DIR).a
+MLX_LIB		:= $(MLX_DIR)/$(MLX_ARC)
 MLX_FLAGS	:= -lXext -lX11 -lm -lz
 MLX_INC		:= -I/usr/include -I$(MLX_DIR)
 
@@ -142,6 +144,7 @@ clean:
 fclean:
 	$(MAKE) -C $(LIBFT_DIR) fclean
 	$(MAKE) -C $(MLX_DIR) clean > /dev/null 2>&1
+	printf "$(RED)$(MLX_ARC) and objects deleted!$(RESET)\n"
 	rm -rf $(NAME) $(OBJDIR)
 	printf "$(RED)$(NAME) and objects deleted!$(RESET)\n"
 

@@ -33,7 +33,7 @@ The renderer supports spheres, infinite planes, and finite closed cylinders. A s
 
 ## Features
 
-- 800 × 600 image rendered through the Linux MiniLibX implementation in `mlx_linux/`.
+- 800 × 600 image rendered through the Linux MiniLibX implementation in `mlx_Linux/`.
 - Pinhole camera with a horizontal field of view, camera basis vectors, and one primary ray per pixel in a full render.
 - Sphere, plane, and finite-cylinder intersections, including the cylinder's two circular caps.
 - Ambient and Lambertian diffuse shading, nearest-hit selection, and hard shadow rays.
@@ -45,7 +45,7 @@ The renderer supports spheres, infinite planes, and finite closed cylinders. A s
 
 ### Requirements
 
-The project is set up for Linux and X11. You need a C compiler, `make`, the X11 development headers and extensions required by MiniLibX, and the system libraries used at link time. The root `Makefile` links `Xext`, `X11`, `m`, and `z`; the bundled `mlx_linux/README.md` lists MiniLibX's Linux build requirements (including X11, XShm/`libxext-dev`, and BSD utility development files). A working X11 display is needed to open the application window.
+The project is set up for Linux and X11. You need a C compiler, `make`, the X11 development headers and extensions required by MiniLibX, and the system libraries used at link time. The root `Makefile` links `Xext`, `X11`, `m`, and `z`; the bundled `mlx_Linux` lists MiniLibX's Linux build requirements (including X11, XShm/`libxext-dev`, and BSD utility development files). A working X11 display is needed to open the application window.
 
 On Debian/Ubuntu, the bundled MiniLibX documentation gives this example for its dependencies:
 
@@ -63,7 +63,7 @@ From the repository root, run:
 make
 ```
 
-The root `Makefile` builds `libft/libft.a` and `mlx_linux/libmlx_Linux.a` when needed, compiles the project sources, and creates the `miniRT` executable. It uses `cc` with `-Wall -Wextra -Werror` and debug information.
+The root `Makefile` builds `libft/libft.a` and `mlx_Linux` when needed, compiles the project sources, and creates the `miniRT` executable. It uses `cc` with `-Wall -Wextra -Werror` and debug information.
 
 Useful Makefile targets:
 
@@ -269,7 +269,7 @@ The renderer combines a constant ambient term with Lambertian diffuse lighting f
 - `inc/` — project headers (with shared types, constants, and interfaces)
 - `src/` — miniRT source code (parser, vector operations, scene initialization, objects search, lighting, render, etc.)
 - `libft/` — local libft copy + Makefile (project's bundled utility library)
-- `mlx_linux/` — local mlx_linux copy + Makefile (Bundled Linux/X11 MiniLibX implementation)
+- `mlx_Linux` — local mlx_linux copy + Makefile (Bundled Linux/X11 MiniLibX implementation)
 - `scenes/` — example and visual regression `.rt` files
 
 At a high level, the full rendering path is `render_scene()` → `get_ray()` → `trace()` → `find_closest()` → `shade()` → `color_to_int()` → `put_pixel()`. `camera_init()` constructs a right/up basis from the view direction; the implementation uses Z as world-up and switches to Y near the Z axis to avoid a degenerate cross product. The FOV is converted to the view-plane half-width with `tan(FOV / 2)`, with the half-height derived from the 800:600 aspect ratio.
@@ -278,7 +278,7 @@ At a high level, the full rendering path is `render_scene()` → `get_ray()` →
 ## Resources
 
 - The project specification and required scene format: [`en.subject.pdf`](en.subject.pdf).
-- The MiniLibX Linux documentation and man pages bundled in [`mlx_linux/`](mlx_linux/); upstream student reference: [42 MiniLibX documentation](https://harm-smits.github.io/42docs/libs/minilibx).
+- The MiniLibX Linux documentation and man pages bundled in [`mlx_Linux`](mlx_Linux/); upstream student reference: [42 MiniLibX documentation](https://harm-smits.github.io/42docs/libs/minilibx).
 - [Scratchapixel: How Does It Work?](https://www.scratchapixel.com/lessons/3d-basic-rendering/introduction-to-ray-tracing/how-does-it-work.html) — an introduction to 3D rendering and ray tracing, including image formation, perspective projection, and the relationship between light and color.
 - [Scratchapixel: Definition of a Ray](https://www.scratchapixel.com/lessons/3d-basic-rendering/ray-tracing-generating-camera-rays/definition-ray.html) — the mathematical definition of a ray as an origin and direction, its parametric equation, and its use for visibility and primary camera rays.
 - [Scratchapixel: Parametric and Implicit Surfaces](https://www.scratchapixel.com/lessons/3d-basic-rendering/minimal-ray-tracer-rendering-simple-shapes/parametric-and-implicit-surfaces.html) — how surfaces can be represented mathematically and how those representations support ray-intersection tests for simple geometry.
