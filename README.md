@@ -94,9 +94,9 @@ Other useful scenes include:
 
 #### Scene picker script
 
-`run.sh` opens Zenity's file chooser in `scenes/`, filters for `.rt` files, and launches the selected scene. Browse into a subfolder in the chooser to find scenes there.
+`run.sh` opens fzf or Zenity's file chooser in `scenes/`, filters for `.rt` files, and launches the selected scene. Browse into a subfolder in the chooser to find scenes there.
 
-Build `miniRT` first with `make`; the script does not build it automatically. It requires `zenity` and a graphical Linux desktop session, and can be run from the project root with:
+Build `miniRT` first with `make`; the script does not build it automatically. It requires `zenity` (for when `fzf` is not installed) and a graphical Linux desktop session, and can be run from the project root with:
 
 ```sh
 ./run.sh
@@ -106,7 +106,7 @@ The script locates the project directory relative to itself, so it can also be s
 
 #### Optional Valgrind helper
 
-`valgrind.sh` opens the same folder-based Zenity chooser and runs the selected scene under Valgrind with full leak checking. It requires `zenity` and `valgrind` in addition to the application, and is an optional convenience rather than a build or test target:
+`valgrind.sh` opens the same folder-based fzf/Zenity chooser and runs the selected scene under Valgrind with full leak checking. It requires `zenity` (same as for `run.sh`) and `valgrind` in addition to the application, and is an optional convenience rather than a build or test target:
 
 ```sh
 ./valgrind.sh
@@ -164,7 +164,6 @@ The window initially marks the camera as the active movement target. `C` and `L`
 
 Mouse drags redraw a block-sampled preview while moving and perform a full render when the drag ends. Camera rotation updates the camera basis; plane/cylinder rotation changes the object's stored normal/axis. The controls are extra interactive conveniences—the scene file itself remains the way to define the initial camera, light, and objects.
 
-
 ## Test Scenes
 
 ### Peer-evaluation scene pack (corr-sheet)
@@ -176,7 +175,8 @@ Run each scene from the repository root, for example:
 ```sh
 ./miniRT scenes/peer_eval/corr-sheet/00_basic_sphere.rt
 ```
-or use the `zenity` picker with the `run.sh` script.
+
+or use the `fzf`/`zenity` picker with the `run.sh` script.
 
 | Scene | Correction sheet test |
 | --- | --- |
@@ -195,7 +195,6 @@ or use the `zenity` picker with the `run.sh` script.
 | `12_brightness_sphere_translated.rt` | Side-lit sphere at a translated position |
 | `13_shadow_sphere_on_plane.rt` | Sphere shadow on a plane, viewed from the side |
 | `14_complex_shadows.rt` | Multi-object scene for checking overlapping shadows |
-
 
 ### Peer-evaluation scene pack (plus)
 
@@ -222,7 +221,6 @@ Files under `invalid/` are intentionally malformed parser inputs. Run them one
 at a time; each should print a self-explained error and exit without opening the render window.
 They are not scenes expected to render successfully.
 
-
 ### Example scene pack
 
 You can find these files in the `scenes/examples/` directory.
@@ -241,7 +239,6 @@ You can find these files in the `scenes/examples/` directory.
 | `multi_spheres.rt` | A large arrangement of coloured spheres |
 
 These are visual/manual test inputs, not an automated test suite. There is no dedicated test target in the root `Makefile`.
-
 
 ## Technical choices
 
@@ -266,6 +263,7 @@ The renderer combines a constant ambient term with Lambertian diffuse lighting f
 - There is one point light only; multiple `L` records are rejected. Direct light does not fade with distance.
 
 ### Project structure
+
 - `inc/` — project headers (with shared types, constants, and interfaces)
 - `src/` — miniRT source code (parser, vector operations, scene initialization, objects search, lighting, render, etc.)
 - `libft/` — local libft copy + Makefile (project's bundled utility library)
@@ -273,7 +271,6 @@ The renderer combines a constant ambient term with Lambertian diffuse lighting f
 - `scenes/` — example and visual regression `.rt` files
 
 At a high level, the full rendering path is `render_scene()` → `get_ray()` → `trace()` → `find_closest()` → `shade()` → `color_to_int()` → `put_pixel()`. `camera_init()` constructs a right/up basis from the view direction; the implementation uses Z as world-up and switches to Y near the Z axis to avoid a degenerate cross product. The FOV is converted to the view-plane half-width with `tan(FOV / 2)`, with the half-height derived from the 800:600 aspect ratio.
-
 
 ## Resources
 
@@ -297,8 +294,9 @@ AI tools were used **only as support** for:
 - debugging the project with Valgrind
 
 - developing visual `*.rt` test scenes
-- refining interactive controls, the help menu, and the optional Zenity/Valgrind scene picker.
+- refining interactive controls, the help menu, and the optional fzf/Zenity scene picker in run.sh/valgrind.sh.
 
 All implementation choices and code behavior were validated by manual review and runtime testing.
 
 No AI-generated code was copied blindly into the project.
+
